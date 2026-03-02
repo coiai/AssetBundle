@@ -6,6 +6,23 @@ using UnityEngine;
 
 public class BuildAssetBundles
 {
+    /// <summary>
+    /// 現在設定されている全 AssetBundle 名と割り当てアセットを一覧表示
+    /// </summary>
+    [MenuItem("Assets/List All AssetBundle Assignments")]
+    static void ListAllBundleAssignments()
+    {
+        string[] allBundleNames = AssetDatabase.GetAllAssetBundleNames();
+        Debug.Log($"=== AssetBundle 割り当て一覧 ({allBundleNames.Length} バンドル) ===");
+        foreach (string bundleName in allBundleNames)
+        {
+            string[] paths = AssetDatabase.GetAssetPathsFromAssetBundle(bundleName);
+            Debug.Log($"[{bundleName}] ({paths.Length} アセット):");
+            foreach (string path in paths)
+                Debug.Log($"  - {path}");
+        }
+    }
+
     [MenuItem("Assets/Build AssetBundles")]
     static void BuildAllAssetBundles()
     {
